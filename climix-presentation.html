@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climix - Jeu Sérieux sur la Transition Énergétique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2a;
+            --secondary: #d97706;
+            --accent: #0ea5e9;
+            --dark: #1a1a1a;
+            --light: #fafaf9;
+            --border: #e7e5e4;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3a0f 0%, #2d5016 50%, #4a7c2a 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(234, 179, 8, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 1200px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bitter', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-button {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Work Sans', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(217, 119, 6, 0.4);
+        }
+
+        .cta-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(217, 119, 6, 0.5);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 32px; }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSection 0.8s ease-out forwards;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        @keyframes fadeInSection {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Bitter', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #57534e;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Bitter', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #57534e;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Bitter', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: #f5f5f4;
+        }
+
+        .steps-container {
+            display: grid;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bitter', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .step-content h3 {
+            font-family: 'Bitter', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .step-content p {
+            color: #57534e;
+            line-height: 1.7;
+        }
+
+        /* Scientific Foundation */
+        .science-section {
+            background: white;
+        }
+
+        .science-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .science-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .science-text {
+            padding: 2rem;
+        }
+
+        .science-text h3 {
+            font-family: 'Bitter', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .science-text p {
+            color: #57534e;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .science-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .science-text li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: #57534e;
+        }
+
+        .science-text li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .science-visual {
+            background: linear-gradient(135deg, #f5f5f4 0%, #e7e5e4 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .data-point {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .data-point strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .data-point span {
+            color: #57534e;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: #f5f5f4;
+        }
+
+        .team-info {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow);
+            text-align: center;
+        }
+
+        .team-info p {
+            font-size: 1.1rem;
+            color: #57534e;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .team-member-link {
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .team-member-link:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+        }
+
+        .team-member-link:hover::before {
+            left: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ea580c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Climix</h1>
+            <p class="subtitle">Un jeu sérieux pour comprendre la transition énergétique de la France</p>
+            <div class="cta-container">
+                <a href="https://climix-public.insa-toulouse.fr/" class="cta-button cta-primary" target="_blank" rel="noopener">
+                    🎮 Jouer maintenant
+                </a>
+                <a href="#about" class="cta-button cta-secondary">
+                    📖 En savoir plus
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Qu'est-ce que Climix ?</h2>
+                <p>Climix est un jeu pédagogique qui permet aux joueurs de faire évoluer le mix électrique de la France entre 2025 et 2050, en prenant en compte les multiples dimensions de la transition énergétique.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎲</div>
+                    <h3>Jeu Hybride</h3>
+                    <p>Combine un plateau de jeu physique avec des jetons et une interface numérique pour des simulations horaires basées sur le modèle scientifique EOLES.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Base Scientifique</h3>
+                    <p>Utilise le modèle EOLES développé par le CIRED, avec des données réelles de l'ADEME, RTE et la NASA pour les facteurs de charge éoliens et solaires.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Vision Systémique</h3>
+                    <p>Appréhendez les enjeux de production, consommation, stockage, matériaux, emprise au sol et émissions de CO₂ dans leur complexité.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Simulations Réalistes</h3>
+                    <p>Chaque tour génère une simulation numérique heure par heure sur une année complète, permettant de visualiser les défis réels de l'équilibre énergétique.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Objectif Carbone</h3>
+                    <p>Construisez un mix électrique visant la neutralité carbone à l'horizon 2050, tout en gérant les contraintes budgétaires et techniques.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Collaboratif</h3>
+                    <p>Pas de gagnant ni de perdant, mais une exploration collective de la complexité des choix énergétiques de demain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">2025-2050</span>
+                    <span class="stat-label">Période simulée</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8760</span>
+                    <span class="stat-label">Heures simulées par an</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Régions françaises</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Technologies énergétiques</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comment jouer ?</h2>
+                <p>Un parcours en 5 tours pour construire le mix électrique français de 2050</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Choisissez votre scénario</h3>
+                        <p>Sélectionnez un scénario de consommation (ADEME S1, S3, S4, ou RTE/Negawatt) qui définit les besoins énergétiques à l'horizon 2050 en fonction d'hypothèses de sobriété ou de croissance.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Placez vos installations</h3>
+                        <p>Déployez éoliennes (onshore et offshore), parcs photovoltaïques, centrales biomasse, EPR2 et systèmes Power-to-Gas sur la carte de France en tenant compte des facteurs de charge régionaux.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Lancez la simulation</h3>
+                        <p>Le modèle EOLES calcule l'équilibre production-consommation heure par heure sur une année, en optimisant automatiquement la gestion du stockage (batteries, STEP, hydrogène).</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Analysez les résultats</h3>
+                        <p>Examinez les émissions de CO₂, les pénuries/surplus d'électricité, les coûts, l'utilisation de gaz fossile et l'emprise au sol de votre mix. Identifiez les périodes critiques.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Ajustez et progressez</h3>
+                        <p>Modifiez votre stratégie pour le tour suivant : construisez de nouvelles installations, démantelez d'anciennes centrales nucléaires, renforcez le stockage. Avancez vers 2050 tour par tour.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scientific Foundation -->
+    <section class="science-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Une base scientifique solide</h2>
+            </div>
+
+            <div class="science-content">
+                <div class="science-text">
+                    <h3>Le modèle EOLES</h3>
+                    <p>Climix s'appuie sur EOLES (Energy Optimization for Low Emission Systems), un modèle développé par le Centre International de Recherche en Économie du Développement (CIRED).</p>
+                    
+                    <ul>
+                        <li>Simulations horaires sur une année complète</li>
+                        <li>Équilibre production-consommation optimisé</li>
+                        <li>Gestion intelligente du stockage (batteries, STEP, Power-to-Gas)</li>
+                        <li>Prise en compte du nucléaire avec contraintes de rampe</li>
+                        <li>Modélisation de l'hydroélectricité (lacs et rivières)</li>
+                        <li>Paramètres en open source pour la transparence</li>
+                    </ul>
+                    
+                    <p style="margin-top: 1.5rem;">
+                        <a href="https://www.centre-cired.fr/the-eoles-family-of-models/" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--secondary); padding-bottom: 2px; transition: all 0.3s ease;">
+                            → En savoir plus sur la famille de modèles EOLES
+                        </a>
+                    </p>
+                </div>
+
+                <div class="science-visual">
+                    <div class="data-point">
+                        <strong>Données météo réelles</strong>
+                        <span>Facteurs de charge issus de <a href="https://www.renewables.ninja/" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--primary);">renewables.ninja</a> (NASA) pour l'année 2019, avec variations horaires par région</span>
+                    </div>
+                    <div class="data-point">
+                        <strong>Scénarios de l'ADEME</strong>
+                        <span>Projections de consommation S1, S3, S4 basées sur différents niveaux de sobriété et d'électrification - <a href="https://www.ademe.fr/les-futurs-en-transition/les-scenarios/" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--primary);">Découvrir les scénarios</a></span>
+                    </div>
+                    <div class="data-point">
+                        <strong>Coûts et rendements</strong>
+                        <span>Données industrielles de RTE et l'Agence Internationale de l'Énergie</span>
+                    </div>
+                    <div class="data-point">
+                        <strong>Optimisation avancée</strong>
+                        <span>Algorithmes d'optimisation en ligne pour la gestion optimale du stockage selon la météo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Développé par l'INSA Toulouse</h2>
+            </div>
+
+            <div class="team-info">
+                <p>Climix est le fruit d'échanges entre enseignants-chercheurs et étudiants de l'INSA Toulouse. Testé pour la première fois au printemps 2024, il illustre le cours "Énergie, Mix et Transition" (EMT) dispensé en deuxième année à tous les étudiants.</p>
+                
+                <p><strong>Concepteurs principaux :</strong></p>
+                <div class="team-members">
+                    <span class="team-member">P. Acco</span>
+                    <a href="https://perso.math.univ-toulouse.fr/cdossal/" target="_blank" rel="noopener" class="team-member team-member-link">C. Dossal</a>
+                    <span class="team-member">S. Lachaize</span>
+                    <span class="team-member">J. Ripoll</span>
+                    <a href="https://perso.math.univ-toulouse.fr/rondepierre/" target="_blank" rel="noopener" class="team-member team-member-link">A. Rondepierre</a>
+                </div>
+                
+                <p style="margin-top: 2rem;">Basé sur les stages de Marion Cros et Aymeric Shiwani-Cros</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-family: 'Bitter', serif; font-size: 2.5rem; margin-bottom: 1.5rem;">Prêt à relever le défi ?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2.5rem; opacity: 0.95;">Construisez le mix électrique français de demain et découvrez la complexité des choix énergétiques</p>
+            <a href="https://climix-public.insa-toulouse.fr/" class="cta-button cta-primary" target="_blank" rel="noopener" style="display: inline-flex;">
+                🎮 Lancer Climix
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2024 Climix - INSA Toulouse | <a href="https://www.insa-toulouse.fr" target="_blank" rel="noopener">www.insa-toulouse.fr</a></p>
+            <p>Modèle EOLES développé par le <a href="https://www.centre-cired.fr" target="_blank" rel="noopener">CIRED</a></p>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">Un outil pédagogique pour comprendre les enjeux de la transition énergétique</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate numbers in stats section when visible
+        const animateValue = (element, start, end, duration) => {
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                
+                if (element.classList.contains('stat-number')) {
+                    // Format number based on magnitude
+                    if (end >= 1000) {
+                        element.textContent = Math.floor(current).toLocaleString('fr-FR');
+                    } else if (element.textContent.includes('-')) {
+                        element.textContent = element.textContent; // Keep year range as is
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }
+            }, 16);
+        };
+
+        // Intersection Observer for stats animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (!text.includes('-')) {
+                            const endValue = parseInt(text.replace(/\s/g, ''));
+                            animateValue(stat, 0, endValue, 2000);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
